@@ -6,15 +6,15 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from src.converter import Converter  # noqa: E402
-from src.arm.evaluator import Evaluator  # noqa: E402
-from src.cli import main  # noqa: E402
-from src.hcl import hcl_value  # noqa: E402
-from src.ids import Scope  # noqa: E402
-from src.report import Report  # noqa: E402
-from src.tokens import tok  # noqa: E402
-from src.variables import Variables  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
+from azure2tf.converter import Converter  # noqa: E402
+from azure2tf.arm.evaluator import Evaluator  # noqa: E402
+from azure2tf.cli import main  # noqa: E402
+from azure2tf.hcl import hcl_value  # noqa: E402
+from azure2tf.ids import Scope  # noqa: E402
+from azure2tf.report import Report  # noqa: E402
+from azure2tf.tokens import tok  # noqa: E402
+from azure2tf.variables import Variables  # noqa: E402
 
 SUB = "00000000-0000-0000-0000-000000000001"
 RG = f"/subscriptions/{SUB}/resourceGroups/rg"

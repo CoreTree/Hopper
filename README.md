@@ -7,8 +7,8 @@ Converts Azure JSON exports to Terraform. Python 3.9+.
 #Export (or use "Export template" in the portal)
 az group export -n my-rg --skip-all-params > template.json
 
-#Convert (run from the folder that contains this README)
-python -m azure2tf template.json -g my-rg -s <subscription-id> -o terraform
+#Install (from the folder that contains this README), then convert
+pip install . && azure2tf template.json -g my-rg -s <subscription-id> -o terraform
 
 #Review terraform/CONVERSION_REPORT.md, set the listed variables, then
 cd terraform
@@ -48,7 +48,7 @@ Everything else (web apps, AKS, load balancers, ...) becomes an `azapi_resource`
 The same happens when a resource uses something the native mapping cannot express.
 
 To add a native mapping, write a function decorated with `@maps("Microsoft.X/type")` in
-`azure2tf/mappings/` (`registry.py` explains the arguments). Settings it does not read are listed in the report automatically.
+`src/azure2tf/mappings/` (`registry.py` explains the arguments). Settings it does not read are listed in the report automatically.
 
 ## Options
 
@@ -73,7 +73,7 @@ To add a native mapping, write a function decorated with `@maps("Microsoft.X/typ
 
 Start with `converter.py`: its `convert()` method runs steps 3 to 5.
 
-| Step | Files in `azure2tf/` |
+| Step | Files in `src/azure2tf/` |
 |---|---|
 | Command line | `cli.py` |
 | 1. Read the JSON | `loader.py`; `arm/` evaluates ARM expressions (`parser.py`, `functions.py`, `evaluator.py`) |
@@ -86,4 +86,4 @@ Start with `converter.py`: its `convert()` method runs steps 3 to 5.
 
 ## Tests
 
-`pip install pytest python-hcl2 && pytest`
+`pip install -e ".[test]" && pytest`
